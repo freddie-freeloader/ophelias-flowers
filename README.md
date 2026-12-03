@@ -11,3 +11,13 @@ git submodule add https://github.com/freddie-freeloader/ophelias-flowers vendor/
 ```
 
 Then add `vendor/ophelias-flowers/src` to `source-directories` in the consuming app's `elm.json`.
+
+## Stylesheet
+
+`flowers.css` is the shared sheet: colors, type, the top bar, buttons, fields, choices, section navigation, the More menu, the install hint, the wax seal, and letter cards.
+
+From `src/index.css` in an app that keeps this repo at `vendor/ophelias-flowers`:
+
+```css
+@import "../vendor/ophelias-flowers/flowers.css";
+```
