@@ -3,9 +3,18 @@
     "name": "freddie-freeloader/ophelias-flowers",
     "summary": "Reusable Elm components for Hedwig and mental-weather",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "exposed-modules": [
-        "Flowers"
+        "Flowers",
+        "Flowers.Brand",
+        "Flowers.Button",
+        "Flowers.Choice",
+        "Flowers.Field",
+        "Flowers.InstallHint",
+        "Flowers.LetterCard",
+        "Flowers.SectionNav",
+        "Flowers.TopBar",
+        "Flowers.WaxSeal"
     ],
     "elm-version": "0.19.0 <= v < 0.20.0",
     "dependencies": {
