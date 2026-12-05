@@ -4,6 +4,10 @@ Reusable Elm components shared by Hedwig and mental-weather.
 
 Intended to be consumed as a git submodule.
 
+## Where this is heading
+
+Ophelia's Flowers is meant to become a super app: a gentle game with houses. In these houses, the flowers are little games of their own. Interact with a rosemary, and Ophelia's Rosemaries opens, for letters to the people you love. Interact with a pansy, and Ophelia's Pansies opens, for your mental weather and letters to a future you or to someone you love. Today, Flowers holds the shared Elm pieces those apps use; the houses come later.
+
 ## Usage
 
 ```sh
