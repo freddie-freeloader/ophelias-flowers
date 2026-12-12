@@ -1,0 +1,496 @@
+/* The cottage. Shared controls come from flowers.css.
+   The room itself is pixel art; this sheet is the calm paper around it. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #e7d3b0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Outfit", "Avenir Next", sans-serif;
+  color: #3a2e28;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.stage-home {
+  background: #e7d4b0;
+}
+
+.stage-dear {
+  background: #ecd4c4;
+}
+
+.play {
+  position: relative;
+  line-height: 0;
+  box-shadow: 0 16px 40px rgba(80, 50, 20, 0.12);
+}
+
+.room,
+.pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  shape-rendering: crispEdges;
+}
+
+.room {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tags {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  padding: 0.08rem 0.38rem 0.12rem;
+  border-radius: 999px;
+  background: #fbf6ee;
+  color: #5c5146;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.2;
+  box-shadow: 0 1px 0 #e4d3bc;
+  white-space: nowrap;
+}
+
+.touch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: none;
+}
+
+.pills {
+  position: absolute;
+  z-index: 5;
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: max(0.75rem, env(safe-area-inset-left));
+  display: flex;
+  gap: 0.45rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.28rem 0.9rem 0.28rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fbf6ee;
+  color: #3d3428;
+  font-size: 0.98rem;
+  font-weight: 650;
+  box-shadow: 0 1px 0 #e4d3bc, 0 8px 18px rgba(90, 60, 20, 0.12);
+  cursor: pointer;
+}
+
+.pill[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #d7c09a, 0 8px 18px rgba(90, 60, 20, 0.12);
+}
+
+.pill .pixel {
+  width: 16px;
+  height: 16px;
+}
+
+.hint {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 0.85rem;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: min(24rem, calc(100% - 2rem));
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(251, 246, 238, 0.94);
+  color: #6a5c54;
+  font-size: 0.82rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pad {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  left: max(0.6rem, env(safe-area-inset-left));
+  bottom: max(0.6rem, env(safe-area-inset-bottom));
+  width: 9.4rem;
+  height: 9.4rem;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+.pad-up { grid-area: 1 / 2; }
+.pad-left { grid-area: 2 / 1; }
+.pad-right { grid-area: 2 / 3; }
+.pad-down { grid-area: 3 / 2; }
+
+.pad-btn {
+  width: 3rem;
+  height: 3rem;
+  place-self: center;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: #fbf6ee;
+  box-shadow: 0 2px 0 #e4d3bc, 0 6px 14px rgba(90, 60, 20, 0.12);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arrow {
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.arrow-up {
+  border-width: 0 6px 9px;
+  border-color: transparent transparent #6b5344;
+}
+
+.arrow-down {
+  border-width: 9px 6px 0;
+  border-color: #6b5344 transparent transparent;
+}
+
+.arrow-left {
+  border-width: 6px 9px 6px 0;
+  border-color: transparent #6b5344 transparent transparent;
+}
+
+.arrow-right {
+  border-width: 6px 0 6px 9px;
+  border-color: transparent transparent transparent #6b5344;
+}
+
+.sheet {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  right: 1.1rem;
+  transform: translateY(-50%);
+  width: min(22.5rem, 36vw);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 1.15rem 1.3rem 1.25rem;
+  border-radius: 1.7rem;
+  background: #fbf6ee;
+  color: #3a2e38;
+  box-shadow: 0 18px 50px rgba(80, 50, 20, 0.18);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.sheet-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8a7d72;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sheet-close:hover,
+.sheet-close:focus-visible {
+  background: #f0e6d8;
+  color: #3a2e38;
+}
+
+.sheet-icon {
+  display: flex;
+  justify-content: center;
+}
+
+.sheet h2 {
+  margin: 0.15rem 0 0;
+  text-align: center;
+  font-family: "Fraunces", "Iowan Old Style", Palatino, serif;
+  font-weight: 560;
+  font-size: 1.85rem;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.sheet-pansy h2 {
+  color: #4a3058;
+}
+
+.sheet-rosemary h2 {
+  color: #2f4a38;
+}
+
+.sheet-dear h2 {
+  color: #6a4038;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.7rem 0 0.85rem;
+  color: #e0c8a4;
+  font-size: 0.7rem;
+}
+
+.ornament span {
+  flex: 1;
+  height: 1px;
+  background: #eadcc8;
+}
+
+.kicker {
+  margin: 0 0 0.35rem;
+  text-align: center;
+  color: #8a6aa4;
+  font-weight: 650;
+  font-size: 0.98rem;
+}
+
+.sky {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.2rem;
+  margin-bottom: 0.95rem;
+}
+
+.sky-btn {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  min-height: 44px;
+  padding: 0.35rem 0.15rem 0.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: #5c5148;
+  font-weight: 650;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.sky-btn[aria-pressed="true"] {
+  background: #f3e6f4;
+  color: #4c3560;
+}
+
+.sky-name {
+  display: block;
+}
+
+.write {
+  margin-top: 0.15rem;
+}
+
+.write .btn {
+  width: 100%;
+  gap: 0.45rem;
+}
+
+.sheet-pansy .btn-primary {
+  background: #7d5aa6;
+  border-color: #624884;
+  color: #fbf7f2;
+  box-shadow: 0 2px 0 #5c4080;
+}
+
+.sheet-pansy .btn-primary:hover {
+  background: #6e4c96;
+}
+
+.note {
+  margin: 0.2rem 0 0.75rem;
+  text-align: center;
+  color: #6a5c66;
+  line-height: 1.45;
+}
+
+.sheet .field {
+  width: 100%;
+  margin: 0.35rem 0 0.7rem;
+  background: #fffaf4;
+  font-family: "Fraunces", "Iowan Old Style", Palatino, serif;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.sheet textarea.field {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.sheet .letter-card .field {
+  padding-right: 3.2rem;
+}
+
+.back-row {
+  display: flex;
+  justify-content: center;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.seal-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+.sheet .seal-button {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  border: 0;
+  background: transparent;
+  color: #4a3058;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+.sheet .seal-wax {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.sheet .seal-caption {
+  font-family: "Fraunces", "Iowan Old Style", Palatino, serif;
+  font-size: 1.02rem;
+}
+
+.seal-mark {
+  color: #fff8f5;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.sheet .choices {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sheet .choice {
+  width: 100%;
+  justify-content: flex-start;
+  background: #fffaf4;
+  color: var(--color-ink);
+}
+
+.sheet .choice[aria-pressed="true"] {
+  background: var(--color-moss);
+  border-color: var(--color-moss-deep);
+  color: var(--color-on-moss);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pill:focus-visible,
+.pad-btn:focus-visible,
+.sheet button:focus-visible,
+.sheet .field:focus-visible {
+  outline: 2px solid #7d5aa6;
+  outline-offset: 2px;
+}
+
+@keyframes twinkle {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
+.sparkle {
+  animation: twinkle 2.6s steps(2, end) infinite;
+}
+
+@media (max-width: 720px) {
+  .pad {
+    display: grid;
+  }
+
+  .hint {
+    bottom: 10.2rem;
+  }
+
+  .sheet {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: auto;
+    max-height: min(68dvh, 36rem);
+    border-radius: 1.4rem 1.4rem 0 0;
+    padding-bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  }
+
+  .sheet h2 {
+    font-size: 1.55rem;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 1100px) {
+  .pad {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    animation: none;
+  }
+}

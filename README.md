@@ -6,7 +6,7 @@ Intended to be consumed as a git submodule.
 
 ## Where this is heading
 
-Ophelia's Flowers is meant to become a super app: a gentle game with houses. In these houses, the flowers are little games of their own. Interact with a rosemary, and Ophelia's Rosemaries opens, for letters to the people you love. Interact with a pansy, and Ophelia's Pansies opens, for your mental weather and letters to a future you or to someone you love. Today, Flowers holds the shared Elm pieces those apps use; the houses come later.
+Ophelia's Flowers is meant to become a super app: a gentle game with houses. In these houses, the flowers are little games of their own. Interact with a rosemary, and Ophelia's Rosemaries opens, for letters to the people you love. Interact with a pansy, and Ophelia's Pansies opens, for your mental weather and letters to a future you or to someone you love. Today, Flowers holds the shared Elm pieces those apps use. The first house, a playable cottage, lives in `house/`.
 
 ## Usage
 
@@ -27,3 +27,22 @@ From `src/index.css` in an app that keeps this repo at `vendor/ophelias-flowers`
 ```css
 @import "../vendor/ophelias-flowers/flowers.css";
 ```
+
+## The house
+
+`house/` is its own Elm application. It reuses the modules in `src/` by listing that folder in its `source-directories`. The package `elm.json` at the repository root is unchanged, so a consumer at `vendor/ophelias-flowers` keeps the same modules and paths.
+
+```sh
+cd house
+npm install
+npx elm make src/Main.elm --output main.js
+npx elm-test
+```
+
+Serve this repository and open `house/`:
+
+```sh
+python3 -m http.server 8000
+```
+
+Arrow keys or WASD walk. Tap the floor to walk. Tap a flower, or stand beside it and press Enter. Escape closes a sheet. Visit steps into another cottage.
