@@ -76,3 +76,9 @@ python3 -m http.server 8000
 ```
 
 Arrow keys or WASD walk. Tap the floor to walk. Tap a flower, or stand beside it and press Enter. Escape closes a sheet. Visit steps into another cottage.
+
+### GitHub Pages
+
+Pushes to `main` publish the cottage at https://freddie-freeloader.github.io/ophelias-flowers/
+
+The workflow builds `house/`, runs `elm-test`, then stages a site whose `index.html`, `main.js`, `flowers.css`, and `house.css` sit side by side. `house/index.html` keeps `../flowers.css` for local serving. The published copy uses `flowers.css`, so that path does not climb out of the site. In the repository settings, Pages → Build and deployment → Source should be GitHub Actions.
