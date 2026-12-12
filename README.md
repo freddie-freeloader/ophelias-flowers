@@ -32,6 +32,36 @@ From `src/index.css` in an app that keeps this repo at `vendor/ophelias-flowers`
 
 `house/` is its own Elm application. It reuses the modules in `src/` by listing that folder in its `source-directories`. The package `elm.json` at the repository root is unchanged, so a consumer at `vendor/ophelias-flowers` keeps the same modules and paths.
 
+### Nix
+
+From the repository root:
+
+```sh
+nix develop
+```
+
+The shell provides `elm` 0.19.1, `elm-test`, `elm-format`, and `python3`. No global npm install is required.
+
+```sh
+cd house
+elm make src/Main.elm --output main.js
+elm-test
+cd ..
+python3 -m http.server 8000
+```
+
+Or compile and serve in one step:
+
+```sh
+nix run
+```
+
+Then open http://localhost:8000/house/
+
+`nix run` compiles in a temporary directory and serves this repository's layout, so `house/` can still load `flowers.css`. Elm downloads its packages on that run, which needs a network. The Nix build sandbox is not asked to fetch them.
+
+### npm
+
 ```sh
 cd house
 npm install
