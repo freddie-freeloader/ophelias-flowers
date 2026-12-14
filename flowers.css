@@ -29,6 +29,32 @@
   --color-wash-sage: rgba(120, 168, 140, 0.18);
   --color-wash-blush: rgba(180, 110, 110, 0.14);
   --shadow: rgba(0, 0, 0, 0.35);
+  --btn-ink: #f6f0e6;
+  --btn-on-primary: #163028;
+  --btn-primary-top: #e7f0e8;
+  --btn-primary-bottom: #c5ddd0;
+  --btn-primary-light: rgba(255, 228, 186, 0.72);
+  --btn-primary-edge: #8eae9c;
+  --btn-primary-shine: rgba(255, 252, 245, 0.72);
+  --btn-ghost-bg: #24312b;
+  --btn-ghost-hover: #2c3b34;
+  --btn-plain-hover: rgba(212, 188, 142, 0.14);
+  --btn-honey: #d4bc8e;
+  --btn-line: #cbb892;
+  --btn-shine: rgba(255, 248, 236, 0.12);
+  --btn-shadow: rgba(0, 0, 0, 0.38);
+  --btn-shadow-soft: rgba(0, 0, 0, 0.22);
+  --btn-press: rgba(0, 0, 0, 0.28);
+  --btn-choice: #e4dcf4;
+  --btn-choice-ink: #2c2440;
+  --btn-choice-edge: #b7a8d4;
+  --btn-choice-hover: rgba(228, 220, 244, 0.16);
+  --btn-tray: rgba(212, 188, 142, 0.08);
+  --btn-tray-line: rgba(212, 188, 142, 0.42);
+  --btn-disabled-bg: #1c2621;
+  --btn-disabled-ink: #c9bfb2;
+  --btn-disabled-line: #8a8174;
+  --btn-focus: #f0c2b4;
 }
 
 :root[data-theme="light"] {
@@ -55,6 +81,32 @@
   --color-wash-sage: rgba(47, 107, 78, 0.16);
   --color-wash-blush: rgba(138, 62, 68, 0.1);
   --shadow: rgba(60, 40, 20, 0.12);
+  --btn-ink: #2c261e;
+  --btn-on-primary: #fbf6ee;
+  --btn-primary-top: #3f6b54;
+  --btn-primary-bottom: #2c5340;
+  --btn-primary-light: rgba(255, 244, 220, 0.34);
+  --btn-primary-edge: #234433;
+  --btn-primary-shine: rgba(255, 248, 236, 0.38);
+  --btn-ghost-bg: #fffaf4;
+  --btn-ghost-hover: #fff3e4;
+  --btn-plain-hover: rgba(166, 124, 62, 0.1);
+  --btn-honey: #8d6b3e;
+  --btn-line: #7d5c34;
+  --btn-shine: rgba(255, 252, 246, 0.85);
+  --btn-shadow: rgba(74, 48, 22, 0.14);
+  --btn-shadow-soft: rgba(74, 48, 22, 0.08);
+  --btn-press: rgba(48, 32, 16, 0.16);
+  --btn-choice: #e7dff5;
+  --btn-choice-ink: #3a315c;
+  --btn-choice-edge: #6d5d90;
+  --btn-choice-hover: rgba(92, 74, 140, 0.1);
+  --btn-tray: rgba(141, 107, 62, 0.08);
+  --btn-tray-line: rgba(141, 107, 62, 0.32);
+  --btn-disabled-bg: #efe8dc;
+  --btn-disabled-ink: #4a433c;
+  --btn-disabled-line: #c9bba6;
+  --btn-focus: #7a3b2e;
 }
 
 .topbar {
@@ -149,28 +201,109 @@
   display: none;
 }
 
-.btn {
+.btn,
+a.btn,
+label.btn {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
+  max-width: 100%;
   min-height: 44px;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--color-line);
+  min-width: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 1.05rem;
+  border: 1px solid var(--btn-line);
   background: transparent;
-  color: var(--color-ink);
-  font-weight: 600;
+  color: var(--btn-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.btn:hover,
+a.btn:focus,
+label.btn {
+  text-decoration: none;
 }
 
 .btn-primary {
-  border-color: var(--color-moss-deep);
-  background: var(--color-moss);
-  color: var(--color-on-moss);
+  border-color: var(--btn-primary-edge);
+  background:
+    radial-gradient(125% 90% at 14% 0%, var(--btn-primary-light), transparent 46%),
+    linear-gradient(180deg, var(--btn-primary-top), var(--btn-primary-bottom));
+  color: var(--btn-on-primary);
+  box-shadow:
+    inset 0 1px 0 var(--btn-primary-shine),
+    0 1px 0 var(--btn-primary-shine),
+    0 8px 16px var(--btn-shadow);
 }
 
 .btn-ghost {
-  background: var(--color-paper);
+  background: var(--btn-ghost-bg);
+  border-color: var(--btn-honey);
+  color: var(--btn-ink);
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 5px 12px var(--btn-shadow-soft);
+}
+
+.btn:hover,
+a.btn:hover,
+label.btn:hover {
+  border-color: var(--btn-honey);
+  background: var(--btn-plain-hover);
+}
+
+.btn-primary:hover {
+  border-color: var(--btn-primary-edge);
+  background:
+    radial-gradient(125% 90% at 14% 0%, var(--btn-primary-light), transparent 46%),
+    linear-gradient(180deg, var(--btn-primary-top), var(--btn-primary-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--btn-primary-shine),
+    0 1px 0 var(--btn-primary-shine),
+    0 12px 22px var(--btn-shadow);
+}
+
+.btn-ghost:hover,
+a.btn-ghost:hover,
+label.btn-ghost:hover {
+  background: var(--btn-ghost-hover);
+  filter: none;
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-ghost:active {
+  box-shadow: inset 0 2px 5px var(--btn-press);
+  filter: none;
+}
+
+.icon-btn,
+.btn.icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0.95rem;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+}
+
+.btn.chip {
+  border-radius: 999px;
+  padding-inline: 0.95rem;
+  font-weight: 500;
 }
 
 .field {
@@ -189,25 +322,73 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.28rem;
+  border: 1px solid var(--btn-tray-line);
+  border-radius: 1.2rem;
+  background: var(--btn-tray);
 }
 
 .choice {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--color-line);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-weight: 600;
+  min-width: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--btn-line);
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ink);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  touch-action: manipulation;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice:hover {
+  background: var(--btn-choice-hover);
+  border-color: var(--btn-choice-edge);
 }
 
 .choice[aria-pressed="true"],
 .choice[aria-selected="true"] {
-  border-color: var(--color-moss-deep);
-  background: var(--color-moss);
-  color: var(--color-on-moss);
+  border-color: var(--btn-choice-edge);
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 248, 236, 0.45), transparent 48%),
+    var(--btn-choice);
+  color: var(--btn-choice-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 248, 0.45);
+}
+
+.btn:focus-visible,
+a.btn:focus-visible,
+label.btn:focus-visible,
+.choice:focus-visible {
+  outline: 3px solid var(--btn-focus);
+  outline-offset: 3px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"],
+.choice:disabled,
+.choice[aria-disabled="true"],
+.choice[aria-pressed="true"]:disabled,
+.choice[aria-selected="true"]:disabled {
+  cursor: not-allowed;
+  background: var(--btn-disabled-bg);
+  color: var(--btn-disabled-ink);
+  border-color: var(--btn-disabled-line);
+  box-shadow: none;
+  filter: none;
 }
 
 .seal-wax {
@@ -276,6 +457,14 @@
 
 .welcome .actions {
   margin-top: 1.5rem;
+}
+
+.welcome-extra {
+  margin-top: 1.15rem;
+}
+
+.welcome-extra + .actions {
+  margin-top: 1rem;
 }
 
 .welcome-story {
@@ -435,11 +624,79 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .btn,
+  a.btn,
+  label.btn,
+  .choice {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      filter 160ms ease,
+      transform 160ms ease;
+  }
+
+  .btn:active:not(:disabled),
+  .choice:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
   .seal-button:hover .seal-wax {
     transform: translateY(-2px) rotate(-3deg);
   }
 
   .seal-button:active .seal-wax {
     transform: translateY(1px) scale(0.98);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover:not(:disabled),
+  a.btn:hover,
+  label.btn:hover,
+  .choice:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn:active:not(:disabled),
+  .choice:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  a.btn,
+  label.btn,
+  .choice {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  a.btn,
+  label.btn,
+  .choice {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    box-shadow: none;
+    filter: none;
+  }
+
+  .btn-primary,
+  .choice[aria-pressed="true"],
+  .choice[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .btn:disabled,
+  .choice:disabled {
+    color: GrayText;
+    border-color: GrayText;
   }
 }

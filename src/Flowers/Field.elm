@@ -1,4 +1,4 @@
-module Flowers.Field exposing (area, input)
+module Flowers.Field exposing (input, area)
 
 {-| Paper fields.
 
@@ -11,6 +11,9 @@ import Html.Attributes exposing (class)
 
 
 {-| A one-line field. The caller sets `type`, `value`, and events.
+
+A `class` in `attrs` is added after `field`.
+
 -}
 input : List (Html.Attribute msg) -> Html msg
 input attrs =
@@ -18,6 +21,9 @@ input attrs =
 
 
 {-| A taller field for a letter or a note.
+
+A `class` in `attrs` is added after `field`.
+
 -}
 area : List (Html.Attribute msg) -> Html msg
 area attrs =

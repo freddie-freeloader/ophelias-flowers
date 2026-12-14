@@ -1,8 +1,8 @@
-module Flowers.Welcome exposing (Content, view)
+module Flowers.Welcome exposing (Content, view, viewWith)
 
 {-| A first visit. The app brings its own mark, words, and button.
 
-@docs Content, view
+@docs Content, view, viewWith
 
 -}
 
@@ -29,10 +29,21 @@ type alias Content msg =
 -}
 view : Content msg -> Html msg
 view content =
+    viewWith [] content
+
+
+{-| The same welcome, with extra content just before the begin button.
+
+A name field belongs here. `view` is this with nothing extra.
+
+-}
+viewWith : List (Html msg) -> Content msg -> Html msg
+viewWith extra content =
     div [ class "welcome" ]
         (content.mark
             :: h1 [] [ text content.title ]
             :: List.map lede content.ledes
+            ++ beforeBegin extra
             ++ [ div [ class "actions" ]
                     [ Button.view Button.Primary
                         [ onClick content.onBegin ]
@@ -41,6 +52,16 @@ view content =
                , story content
                ]
         )
+
+
+beforeBegin : List (Html msg) -> List (Html msg)
+beforeBegin extra =
+    case extra of
+        [] ->
+            []
+
+        nodes ->
+            [ div [ class "welcome-extra" ] nodes ]
 
 
 lede : String -> Html msg

@@ -1,4 +1,4 @@
-module Flowers.Button exposing (Tone(..), theme, view)
+module Flowers.Button exposing (Tone(..), view, theme)
 
 {-| Shared buttons.
 
@@ -11,7 +11,7 @@ import Html.Attributes exposing (class, type_)
 import Html.Events exposing (onClick)
 
 
-{-| Primary is moss. Ghost sits on the paper. Plain is a quiet outline.
+{-| Primary is sage. Ghost sits on the paper. Plain is a quiet outline.
 -}
 type Tone
     = Primary
@@ -20,6 +20,9 @@ type Tone
 
 
 {-| A button. `view` sets `type="button"`. Pass other attributes after that.
+
+A `class` in `attrs` is added after the button's own classes, as in `btn btn-primary extra`.
+
 -}
 view : Tone -> List (Html.Attribute msg) -> List (Html msg) -> Html msg
 view tone attrs children =
