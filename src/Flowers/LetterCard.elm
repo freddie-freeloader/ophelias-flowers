@@ -12,6 +12,9 @@ import Html.Attributes exposing (class)
 
 
 {-| Children follow the wax dot.
+
+A `class` in `attrs` is added after `letter-card`.
+
 -}
 view : List (Html.Attribute msg) -> List (Html msg) -> Html msg
 view attrs children =
